@@ -417,7 +417,7 @@ function trabajo(){
  const grp=ks=>{const g={};ks.forEach(k=>{const c=SEC[k].l[0];(g[c]=g[c]||[]).push(k)});return Object.entries(g).sort((a,b)=>b[1].length-a[1].length).map(([c,kk])=>{const L=DATA.loc[c];return `<div style="margin:12px 0 4px;padding:6px 10px;background:var(--soft);border-radius:4px"><b>${esc(L[0])}</b> · ${esc(L[1])} <span class="d">· ${kk.length} ${kk.length>1?'secciones':'sección'}</span></div>${kk.map(row).join('')}`}).join('')};
  const D=[['Nivel 1 · Movilizar: donde gana el PP','de mayor a menor porcentaje del PP'],['Nivel 2 · Crecer: donde más sube el PP','de mayor a menor subida'],['Nivel 3 · Presencia: también sube 4 puntos o más','de mayor a menor subida']];
  let l='';
- [0,1,2].forEach(i=>{if(i==2&&!T[2].length)return;l+=`<details class="dd" open><summary><span class="sw" style="background:${WC[i]}"></span>${D[i][0]} <small>· ${T[i].length} secciones agrupadas por colegio electoral</small></summary>${T[i].length?grp(T[i]):'<p class="kick">Ninguna sección.</p>'}</details>`});
+ [0,1,2].forEach(i=>{if(i==2&&!T[2].length)return;l+=`<details class="dd"${i==0?' open':''}><summary><span class="sw" style="background:${WC[i]}"></span>${D[i][0]} <small>· ${T[i].length} secciones agrupadas por colegio electoral</small></summary>${T[i].length?grp(T[i]):'<p class="kick">Ninguna sección.</p>'}</details>`});
  $('tlist').innerHTML=l;
  $('tmap').onclick=()=>{mode='work';$('mode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m=='work'));paint();$('mapa').scrollIntoView({behavior:'smooth'})};
 }
