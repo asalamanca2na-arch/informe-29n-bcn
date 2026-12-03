@@ -173,10 +173,6 @@ section+section{border-top:1px solid var(--line)}
 <div id="pdist"></div>
 <p class="note" style="margin-top:12px">Fuentes: prensa local (betevé, 3Cat, Ara, VilaWeb, NacióDigital) y documentos de los distritos, enlazados en cada punto. Las cifras de encuesta son de la Encuesta de Servicios Municipales 2026 del Ayuntamiento (trabajo de campo entre febrero y abril de 2026) y de la Encuesta de Victimización 2025.</p>
 </section>
-<section class="band" id="notas">
-<h2>Fuentes y método</h2>
-<p class="note">Resultados: Ajuntament de Barcelona, Open Data BCN, «Resultats de les eleccions al Congrés de Diputats», ficheros del 29-11-2026 y del 23-07-2023 (descargados el 30-11-2026). Porcentajes sobre votos válidos, voto en blanco incluido, redondeados a una décima. Para comparar con 2023, Sumar-ECP se toma como antecedente de Comuns-Front Ampli y Junts como antecedente de JxCat; la CUP no figura en el fichero de 2026. Cada sección se compara con la de 2023 que tiene el mismo número y el mismo barrio. Límites de las secciones: cartografía municipal de unidades administrativas (repositorio público bcn-geodata), simplificada para la web. Locales, mesas y calles de cada sección: callejero electoral del Ajuntament usado en la web «¿Dónde voto?»; los tramos de calle se muestran como rango de números pares e impares y pueden incluir huecos. Los locales corresponden al callejero cargado en esa web y conviene confirmarlos con la información oficial de cada elección.</p>
-</section>
 
 <script>
 {
@@ -212,7 +208,7 @@ function init(d){
  $('gdis').innerHTML=Object.entries(d.D).map(([i,p])=>`<path class="dis" data-d="${i}" d="${p}"/>`).join('');
  $('gbar').querySelectorAll('path').forEach((p,i)=>p.dataset.b=Object.keys(d.B)[i]);
  // modes
- const M=[['work','Dónde trabajar'],['win','Quién ganó'],['p1','Voto del PP'],['part','Participación']];
+ const M=[['work','Dónde trabajar'],['win','Quién ganó'],...P.slice(0,6).map(([n],i)=>['p'+i,n]),['part','Participación']];
  $('mode').innerHTML=M.map(([v,n])=>`<button type="button" data-m="${v}" aria-pressed="${v==mode}">${n}</button>`).join('');
  $('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;$('mode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));paint()});
  $('delta').addEventListener('click',()=>{delta=!delta;$('delta').setAttribute('aria-pressed',delta);paint()});
