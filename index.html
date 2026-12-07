@@ -28,7 +28,8 @@ h3{font-size:17px;margin:0 0 6px}
 .ctl input{border-radius:8px;flex:1 1 220px;font-size:16px}
 button:focus-visible,select:focus-visible,input:focus-visible,.chip:focus-visible,th:focus-visible{outline:3px solid #1d84ce;outline-offset:2px}
 .atlas{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
-.mapbox{position:relative;border:1px solid var(--line);background:var(--soft);aspect-ratio:7400/8500;max-height:82vh;width:100%;overflow:hidden;touch-action:manipulation}
+.mapbox{position:relative;border:1px solid var(--line);background:var(--soft);aspect-ratio:7400/8500;max-height:82vh;width:100%;overflow:hidden;touch-action:none;cursor:grab}
+.mapbox.drag{cursor:grabbing}
 .mapbox svg{position:absolute;inset:0;width:100%;height:100%}
 .sec{stroke:var(--edge);stroke-width:.6;vector-effect:non-scaling-stroke;cursor:pointer}
 .sec:hover{stroke:var(--ink);stroke-width:1.6}
@@ -147,6 +148,7 @@ section+section{border-top:1px solid var(--line)}
 <div class="zoom"><button type="button" id="zin" aria-label="Acercar">+</button><button type="button" id="zout" aria-label="Alejar">−</button><button type="button" id="zall" aria-label="Ver toda la ciudad" style="font-size:13px">BCN</button></div>
 <div class="tip" id="tip"></div>
 </div>
+<button type="button" id="gocard" style="display:none;width:100%;margin:10px 0 4px;min-height:48px;font-size:17px;font-weight:700;background:#1d5fa8;color:#fff;border:0;border-radius:10px;cursor:pointer">Ver la ficha de la sección ↓</button>
 <div class="legend" id="legend"></div>
 <p class="d" style="font-size:12px;margin:4px 0 0">Calles: © colaboradores de OpenStreetMap</p>
 </div>
@@ -226,7 +228,8 @@ function init(d){
  $('fb').addEventListener('change',()=>{const b=$('fb').value;b?zoomTo(document.querySelector(`.bar[data-b="${b}"]`)):zoomTo(document.querySelector(`.dis[data-d="${$('fd').value}"]`));labels()});
  // interactions
  const tip=$('tip'),mb=$('mapbox');
- gs.addEventListener('click',e=>{const p=e.target.closest('.sec');if(p){tip.style.display='none';if(p.dataset.k===sel){unselect();return}select(p.dataset.k,false);toCard()}});
+ gs.addEventListener('click',e=>{if(MAPDRAG)return;const p=e.target.closest('.sec');if(p){tip.style.display='none';if(p.dataset.k===sel){unselect();return}select(p.dataset.k,false);zoomSec(p.dataset.k);toMap()}});
+ panInit();$('gocard').onclick=()=>$('card').scrollIntoView({behavior:'smooth',block:'start'});
  gs.addEventListener('pointermove',e=>{const p=e.target.closest('.sec');if(!p||e.pointerType!=='mouse'){tip.style.display='none';return}const s=SEC[p.dataset.k],w=win(s.v);const[dd,ss]=p.dataset.k.split('-');const r=mb.getBoundingClientRect();tip.innerHTML=`<b>Sección ${ss}</b> · Distrito ${dd}<br>${esc(BN[s.b])}<br>Gana ${P[w][0]} ${f1(s.v[2+w])}%<br><span style="opacity:.8">${esc(secLine(p.dataset.k,3))}</span>`;tip.style.display='block';let x=e.clientX-r.left+12,y=e.clientY-r.top+12;if(x>r.width-230)x-=250;if(y>r.height-80)y-=90;tip.style.left=x+'px';tip.style.top=y+'px'});
  gs.addEventListener('pointerleave',()=>tip.style.display='none');
  $('zin').onclick=()=>zoomBy(.6);$('zout').onclick=()=>zoomBy(1/.6);$('zall').onclick=()=>{$('fd').value='';$('fd').dispatchEvent(new Event('change'))};
@@ -315,23 +318,38 @@ function paint(){
 function toCard(){const c=$('card');if(!c)return;const r=c.getBoundingClientRect();if(r.top>innerHeight*.75||r.top<0)setTimeout(()=>c.scrollIntoView({behavior:'smooth',block:'start'}),60)}
 function toRes(id){setTimeout(()=>{const o=$(id);const r=o.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)$('buscador').scrollIntoView({behavior:'smooth',block:'start'})},250)}
 function emptyCard(){$('card').innerHTML=`<p class="code">Ficha de sección</p><div class="big">Elige una sección</div><p class="kick">Pulsa el mapa o busca una calle con su número. Cada ficha tiene el código oficial de la sección (distrito + número), su barrio, el resultado frente a 2023, el local de votación y las calles que la componen.</p>`}
-function unselect(){sel=null;document.querySelectorAll('.sec.sel').forEach(p=>p.classList.remove('sel'));streets();emptyCard();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+function unselect(){sel=null;if($('gocard'))$('gocard').style.display='none';document.querySelectorAll('.sec.sel').forEach(p=>p.classList.remove('sel'));streets();emptyCard();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+function zoomSec(k){const el=document.querySelector(`.sec[data-k="${k}"]`);if(!el)return;const b=el.getBBox(),r=$('mapbox').getBoundingClientRect();const w=Math.min(7520,Math.max(260,Math.max(b.width,b.height*r.width/r.height)*1.8)),h=w*r.height/r.width;setVB([b.x+b.width/2-w/2,b.y+b.height/2-h/2,w,h]);labels()}
+function toMap(){const m=$('mapbox');const r=m.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)setTimeout(()=>m.scrollIntoView({behavior:'smooth',block:'start'}),60)}
+let MAPDRAG=false;
+function panInit(){const box=$('mapbox'),svg=$('map');const P=new Map();let st=null;
+ const base=()=>{st={vb:VB.slice(),p:new Map(P)}};
+ const sc=v=>{const r=svg.getBoundingClientRect();return Math.max(v[2]/r.width,v[3]/r.height)};
+ svg.addEventListener('pointerdown',e=>{if(e.button>0)return;P.set(e.pointerId,[e.clientX,e.clientY]);base();if(P.size==1)MAPDRAG=false});
+ addEventListener('pointermove',e=>{if(!P.has(e.pointerId)||!st)return;P.set(e.pointerId,[e.clientX,e.clientY]);const v=st.vb,k=sc(v);
+  if(P.size==1){const a=st.p.get(e.pointerId);if(!a)return;const dx=e.clientX-a[0],dy=e.clientY-a[1];if(!MAPDRAG&&Math.hypot(dx,dy)<8)return;MAPDRAG=true;box.classList.add('drag');setVB([v[0]-dx*k,v[1]-dy*k,v[2],v[3]])}
+  else if(P.size==2&&st.p.size==2){MAPDRAG=true;const a=[...P.values()],b=[...st.p.values()];const d1=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]),d0=Math.hypot(b[0][0]-b[1][0],b[0][1]-b[1][1]);if(d1<10)return;const nw=Math.min(7520,Math.max(160,v[2]*d0/d1)),nh=nw*v[3]/v[2];const mx=((a[0][0]+a[1][0])-(b[0][0]+b[1][0]))/2,my=((a[0][1]+a[1][1])-(b[0][1]+b[1][1]))/2;setVB([v[0]+(v[2]-nw)/2-mx*k,v[1]+(v[3]-nh)/2-my*k,nw,nh])}
+ });
+ const end=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);if(P.size)base();else{st=null;box.classList.remove('drag');labels();setTimeout(()=>MAPDRAG=false,0)}};
+ addEventListener('pointerup',end);addEventListener('pointercancel',end);
+ svg.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoomBy(e.deltaY>0?1.25:0.8)},{passive:false});
+}
 function setVB(v){VB=v;$('map').setAttribute('viewBox',v.map(Math.round).join(' '))}
 function zoomTo(el,pad=.08){if(!el)return;const b=el.getBBox();const w=b.width*(1+2*pad),h=b.height*(1+2*pad);setVB([b.x-b.width*pad,b.y-b.height*pad,w,h])}
-function zoomBy(f){const[x,y,w,h]=VB;const nw=Math.min(7520,Math.max(300,w*f)),nh=nw*h/w;setVB([x+(w-nw)/2,y+(h-nh)/2,nw,nh]);labels()}
+function zoomBy(f){const[x,y,w,h]=VB;const nw=Math.min(7520,Math.max(160,w*f)),nh=nw*h/w;setVB([x+(w-nw)/2,y+(h-nh)/2,nw,nh]);labels()}
 function streets(){const g=$('gstr');if(!g)return;if(!sel||!SEC[sel].w){g.innerHTML='';return}const fs=Math.max(7,VB[2]/48);let h='',t='';for(const[i,d,x,y,a]of SEC[sel].w){h+=`<path class="stl" d="${d}"/>`;t+=`<text class="stt" x="${x}" y="${y}" font-size="${fs.toFixed(1)}" transform="rotate(${a} ${x} ${y})">${esc(DATA.st[i].replace(/^C\/ /,''))}</text>`}g.innerHTML=h+t}
 function labels(){
  streets();
  const g=$('glab');const w=VB[2];if(w>3200){g.innerHTML='';return}
- const fs=Math.max(18,w/55);let h='';
+ const fs=Math.max(10,w/32);let h='';
  for(const k of KEYS){const c=SEC[k].c;if(c[0]<VB[0]||c[0]>VB[0]+VB[2]||c[1]<VB[1]||c[1]>VB[1]+VB[3])continue;h+=`<text class="lab" x="${c[0]}" y="${c[1]}" font-size="${fs.toFixed(0)}">${k.split('-')[1]}</text>`}
  g.innerHTML=h;
 }
 function select(k,zoom,silent,scroll){
  sel=k;document.querySelectorAll('.sec.sel').forEach(p=>p.classList.remove('sel'));
  const p=document.querySelector(`.sec[data-k="${k}"]`);if(p){p.classList.add('sel');p.parentNode.appendChild(p)}
- const s=SEC[k];streets();
- if(zoom){$('fd').value=BD(s.b);$('fd').dispatchEvent(new Event('change'));$('fb').value=s.b;zoomTo(document.querySelector(`.bar[data-b="${s.b}"]`),.15);labels()}
+ const s=SEC[k];streets();{const g=$('gocard');if(g){g.style.display='';g.textContent='Ver la ficha de la sección '+k.split('-')[1]+' ↓'}}
+ if(zoom){$('fd').value=BD(s.b);$('fd').dispatchEvent(new Event('change'));$('fb').value=s.b;zoomSec(k)}
  renderCard(k);
  if(!silent){try{history.replaceState(null,'','#s'+k)}catch(e){}}
  if(scroll)$('mapa').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
@@ -347,7 +365,7 @@ function renderCard(k){
  card.innerHTML=`<p class="code">Código ${code} · Distrito ${d} ${esc(DN[d])}</p>
  <div class="big">Sección ${n}</div><p style="margin:0 0 4px;font-weight:600">${esc(BN[s.b])}</p>
  <p class="kick">Gana <b style="color:${P[w][1]}">${P[w][0]}</b> con ${f1(v[2+w])}%, ${f1(lead)} puntos por delante de ${P[order[1]][0]}.</p>
- <p class="d" style="font-size:13px;margin:6px 0 0">Para quitar la selección, vuelve a tocar la sección en el mapa.</p>
+ <p class="d" style="font-size:13px;margin:6px 0 0">Para quitar la selección, vuelve a tocar la sección en el mapa. El mapa se puede arrastrar con el dedo y ampliar con dos dedos.</p>
  <h3 style="margin-top:12px">Calles y números de esta sección (${s.s.length})</h3>${s.w&&s.w.length?'<p class="kick" style="margin:0 0 6px">En el mapa, marcadas en <b style="color:#e8590c">naranja</b>.</p>':''}<ul class="streets" style="margin-bottom:10px">${s.s.map(([i,r])=>`<li><b>${esc(DATA.st[i])}</b> <small>${esc(fmtR(r))}</small></li>`).join('')}</ul>
  <div class="facts"><div><b>${fi(v[0])}</b>electores</div><div><b>${f1(v[1])}%</b>participación</div><div><b>${s.m.length}</b>mesa${s.m.length>1?'s':''} (${s.m.map(esc).join(', ')})</div></div>
  ${(()=>{const i=+$('lp').value,c=cat(s,i),e=est(s,i);const top=order[0]==i?order[1]:order[0];const g=(v[2+i]-v[2+top])/10;return `<div class="loc" style="border-left:4px solid ${CATC(i)[c]}"><b>Lectura para mayo · ${P[i][0]}</b><br>${CATN[c]} · unos ${fi(e)} votos el 29-N · ${g>0?'aventaja en '+fp(g)+' pts a '+P[top][0]:g==0?'empata con '+P[top][0]:'a '+fp(-g)+' pts de '+P[top][0]}${p?' · '+sgp((v[2+i]-p[i])/10)+' pts vs 2023':''}</div>`})()}
