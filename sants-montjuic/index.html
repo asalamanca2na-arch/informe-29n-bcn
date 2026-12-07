@@ -111,18 +111,18 @@ section+section{border-top:1px solid var(--line)}
 <section class="band" id="buscador" style="padding-top:8px"><div class="finder">
 <h2 style="margin:0 0 6px">Buscar una dirección</h2>
 <p class="kick" style="margin:0 0 10px">Escribe el nombre de la calle y el número, y pulsa «Buscar». Por ejemplo: <b>Sants 2</b>.</p>
-<form id="qf" class="ctl big-ctl" style="margin:0">
-<input id="qs" placeholder="Ejemplo: Sants 2" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Calle y número">
+<div id="qf" role="search" class="ctl big-ctl" style="margin:0">
+<input id="qs" type="search" name="xq7" placeholder="Ejemplo: Sants 2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-lpignore="true" data-form-type="other" aria-label="Buscar">
 <input id="qn" type="hidden">
-<button type="submit" id="qgo" class="go">Buscar</button>
-</form>
+<button type="button" id="qgo" class="go">Buscar</button>
+</div>
 <div id="qres" aria-live="polite"></div>
 <h2 style="margin:22px 0 6px">Buscar por número de sección</h2>
 <p class="kick" style="margin:0 0 10px">Si ya sabes el número de la sección, escríbelo aquí. Por ejemplo: <b id="sex">1</b>.</p>
-<form id="sf" class="ctl big-ctl" style="margin:0">
-<input id="ss" inputmode="numeric" placeholder="Ejemplo: 1" autocomplete="off" enterkeyhint="search" aria-label="Número de sección">
-<button type="submit" class="go">Buscar</button>
-</form>
+<div id="sf" role="search" class="ctl big-ctl" style="margin:0">
+<input id="ss" type="search" name="xs7" inputmode="numeric" placeholder="Ejemplo: 1" autocomplete="off" enterkeyhint="search" data-lpignore="true" data-form-type="other" aria-label="Buscar sección">
+<button type="button" id="sgo" class="go">Buscar</button>
+</div>
 <div id="sres" aria-live="polite"></div></div></section>
 
 <section class="band" id="mapa">
@@ -226,7 +226,7 @@ function init(d){
  $('zin').onclick=()=>zoomBy(.6);$('zout').onclick=()=>zoomBy(1/.6);$('zall').onclick=()=>{$('fd').value=ONLY;$('fd').dispatchEvent(new Event('change'))};
  // search
  buildStreets();
- $('qf').addEventListener('submit',e=>{e.preventDefault();find()});$('sf').addEventListener('submit',e=>{e.preventDefault();findSec()});
+ $('qgo').onclick=()=>{$('qs').blur();find()};$('sgo').onclick=()=>{$('ss').blur();findSec()};$('qs').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('qs').blur();find()}});$('ss').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('ss').blur();findSec()}});
  barrios();trabajo();problemas();paint();
  $('fd').value=ONLY;$('fd').dispatchEvent(new Event('change'));
  document.querySelectorAll('#idx>details,#bdist2>details,#pdist>details').forEach(x=>x.open=true);
