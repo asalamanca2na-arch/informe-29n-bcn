@@ -93,21 +93,13 @@ section+section{border-top:1px solid var(--line)}
 .big-ctl{flex-wrap:nowrap}.big-ctl input{flex:1 1 auto;font-size:18px;min-height:50px;border-width:2px;border-color:var(--mute)}
 .big-ctl .go{flex:0 0 auto;font-size:17px;font-weight:700;min-height:50px;padding:8px 20px;background:#1d5fa8;color:#fff;border-color:#1d5fa8;border-radius:10px}
 .guide{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:16px}.guide ol{margin:6px 0 0;padding-left:22px}.guide li{margin:3px 0}.guide a{color:inherit;font-weight:700}
+.stl{fill:none;stroke:#e8590c;stroke-width:6px;vector-effect:non-scaling-stroke;stroke-linecap:round;pointer-events:none}.stt{fill:#7a2e00;font-weight:700;text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none;font-family:inherit}
 </style></head><body>
 <header class="band">
 <p class="kick">Elecciones al Congreso · 29 de noviembre de 2026 · Distrito de Ciutat Vella · 4 barrios, 54 secciones censales</p>
 <h1>El 29-N en Ciutat Vella, sección a sección</h1>
-<p class="lede">Resultado de las generales del 29-N en el distrito, comparado con las de julio de 2023, y los consellers de districte que saldrían con esos votos. Pulsa cualquier sección del mapa, o búscala por calle y número, para ver quién ganó, cómo votó respecto a 2023, en qué local se vota y qué calles la forman. Porcentajes sobre votos válidos.</p>
-<div class="kpis" id="kpis"></div>
+<p class="lede">Resultados de las generales del 29-N en Ciutat Vella, sección a sección, comparados con julio de 2023.</p>
 </header>
-<nav class="band" style="padding-top:0;padding-bottom:0" aria-label="Cómo usar esta página"><div class="guide"><b>Cómo usar esta página</b><ol><li><a href="#buscador">Busca una calle</a> o el número de una sección.</li><li><a href="#mapa">Mira el mapa</a> y pulsa una sección para ver su ficha.</li><li><a href="#trabajo">Lee «Dónde trabajar»</a>: las secciones en las que centrarse hasta mayo, calle por calle.</li></ol></div></nav>
-<section class="band" id="consellers">
-<h2>Consellers de districte con los votos del 29-N</h2>
-<p class="lede">Si en las municipales de mayo de 2027 se votara en Ciutat Vella igual que el 29-N, el Consell de Districte (17 consellers, mayoría con 9) quedaría así. El PP sería la <b>4.ª fuerza</b> con <b>2 consellers</b>; el PSC sería la primera, con 7.</p>
-<div style="display:flex;height:34px;border-radius:4px;overflow:hidden;margin:14px 0 6px;max-width:760px"><div title="PSC: 7" style="flex:7;background:#e30613;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;min-width:0">7</div><div title="Comuns-FA: 3" style="flex:3;background:#8b2d6e;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;min-width:0">3</div><div title="ERC: 3" style="flex:3;background:#f5a300;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;min-width:0">3</div><div title="PP: 2" style="flex:2;background:#1d84ce;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;min-width:0">2</div><div title="Vox: 1" style="flex:1;background:#4fae2c;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;min-width:0">1</div><div title="Junts: 1" style="flex:1;background:#00a99d;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;min-width:0">1</div></div>
-<div class="scroll" style="max-width:760px;margin-top:12px"><table><thead><tr><th>Partido</th><th>% 29-N</th><th>vs jul. 2023</th><th>Consellers</th></tr></thead><tbody><tr><td><span class="sw" style="background:#e30613"></span>PSC</td><td class="num">36,1</td><td class="num">−0,4</td><td class="num"><b>7</b></td></tr><tr><td><span class="sw" style="background:#8b2d6e"></span>Comuns-FA</td><td class="num">19,5</td><td class="num">−4,2</td><td class="num"><b>3</b></td></tr><tr><td><span class="sw" style="background:#f5a300"></span>ERC</td><td class="num">15,2</td><td class="num">+4,2</td><td class="num"><b>3</b></td></tr><tr><td><span class="sw" style="background:#1d84ce"></span>PP</td><td class="num">12,3</td><td class="num">+1,8</td><td class="num"><b>2</b></td></tr><tr><td><span class="sw" style="background:#4fae2c"></span>Vox</td><td class="num">7,5</td><td class="num">+2,0</td><td class="num"><b>1</b></td></tr><tr><td><span class="sw" style="background:#00a99d"></span>Junts</td><td class="num">5,1</td><td class="num">−1,9</td><td class="num"><b>1</b></td></tr></tbody></table></div>
-<p class="note" style="margin-top:8px">Según las Normas reguladoras del funcionamiento de los distritos, un distrito de 115.829 habitantes (padrón a 1 de enero de 2026) tiene 17 consellers. Los puestos se reparten en proporción a los votos del distrito entre los partidos que superan el 5 % en él y que tendrían concejales en el Ayuntamiento, con la ley D’Hondt. Son votos de unas generales: en unas municipales el resultado será distinto, y aquí no figuran partidos que no se presentaron el 29-N.</p>
-</section>
 <section class="band" id="buscador" style="padding-top:8px"><div class="finder">
 <h2 style="margin:0 0 6px">Buscar una dirección</h2>
 <p class="kick" style="margin:0 0 10px">Escribe el nombre de la calle y el número, y pulsa «Buscar». Por ejemplo: <b>La Rambla 9</b>.</p>
@@ -124,6 +116,15 @@ section+section{border-top:1px solid var(--line)}
 <button type="button" id="sgo" class="go">Buscar</button>
 </div>
 <div id="sres" aria-live="polite"></div></div></section>
+<section class="band" id="resumen" style="padding-top:0"><div class="kpis" id="kpis"></div></section>
+<section class="band" id="consellers">
+<h2>Consellers de districte con los votos del 29-N</h2>
+<p class="lede">Si en las municipales de mayo de 2027 se votara en Ciutat Vella igual que el 29-N, el Consell de Districte (17 consellers, mayoría con 9) quedaría así. El PP sería la <b>4.ª fuerza</b> con <b>2 consellers</b>; el PSC sería la primera, con 7.</p>
+<div style="display:flex;height:34px;border-radius:4px;overflow:hidden;margin:14px 0 6px;max-width:760px"><div title="PSC: 7" style="flex:7;background:#e30613;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;min-width:0">7</div><div title="Comuns-FA: 3" style="flex:3;background:#8b2d6e;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;min-width:0">3</div><div title="ERC: 3" style="flex:3;background:#f5a300;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;min-width:0">3</div><div title="PP: 2" style="flex:2;background:#1d84ce;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;min-width:0">2</div><div title="Vox: 1" style="flex:1;background:#4fae2c;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;min-width:0">1</div><div title="Junts: 1" style="flex:1;background:#00a99d;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;min-width:0">1</div></div>
+<div class="scroll" style="max-width:760px;margin-top:12px"><table><thead><tr><th>Partido</th><th>% 29-N</th><th>vs jul. 2023</th><th>Consellers</th></tr></thead><tbody><tr><td><span class="sw" style="background:#e30613"></span>PSC</td><td class="num">36,1</td><td class="num">−0,4</td><td class="num"><b>7</b></td></tr><tr><td><span class="sw" style="background:#8b2d6e"></span>Comuns-FA</td><td class="num">19,5</td><td class="num">−4,2</td><td class="num"><b>3</b></td></tr><tr><td><span class="sw" style="background:#f5a300"></span>ERC</td><td class="num">15,2</td><td class="num">+4,2</td><td class="num"><b>3</b></td></tr><tr><td><span class="sw" style="background:#1d84ce"></span>PP</td><td class="num">12,3</td><td class="num">+1,8</td><td class="num"><b>2</b></td></tr><tr><td><span class="sw" style="background:#4fae2c"></span>Vox</td><td class="num">7,5</td><td class="num">+2,0</td><td class="num"><b>1</b></td></tr><tr><td><span class="sw" style="background:#00a99d"></span>Junts</td><td class="num">5,1</td><td class="num">−1,9</td><td class="num"><b>1</b></td></tr></tbody></table></div>
+<p class="note" style="margin-top:8px">Según las Normas reguladoras del funcionamiento de los distritos, un distrito de 115.829 habitantes (padrón a 1 de enero de 2026) tiene 17 consellers. Los puestos se reparten en proporción a los votos del distrito entre los partidos que superan el 5 % en él y que tendrían concejales en el Ayuntamiento, con la ley D’Hondt. Son votos de unas generales: en unas municipales el resultado será distinto, y aquí no figuran partidos que no se presentaron el 29-N.</p>
+</section>
+
 
 <section class="band" id="mapa">
 <div class="ctl" id="mode" role="group" aria-label="Qué mostrar en el mapa"></div>
@@ -139,11 +140,12 @@ section+section{border-top:1px solid var(--line)}
 <div class="atlas">
 <div>
 <div class="mapbox" id="mapbox">
-<svg id="map" viewBox="0 0 7520 8540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa de secciones censales de Ciutat Vella"><g id="gsec"></g><g id="gbar"></g><g id="gdis"></g><g id="glab"></g></svg>
+<svg id="map" viewBox="0 0 7520 8540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa de secciones censales de Ciutat Vella"><g id="gsec"></g><g id="gbar"></g><g id="gdis"></g><g id="gstr"></g><g id="glab"></g></svg>
 <div class="zoom"><button type="button" id="zin" aria-label="Acercar">+</button><button type="button" id="zout" aria-label="Alejar">−</button><button type="button" id="zall" aria-label="Ver todo el distrito" style="font-size:12px">Todo</button></div>
 <div class="tip" id="tip"></div>
 </div>
 <div class="legend" id="legend"></div>
+<p class="d" style="font-size:12px;margin:4px 0 0">Calles: © colaboradores de OpenStreetMap</p>
 </div>
 <aside class="card" id="card" aria-live="polite"></aside>
 </div>
@@ -220,16 +222,16 @@ function init(d){
  $('fb').addEventListener('change',()=>{const b=$('fb').value;b?zoomTo(document.querySelector(`.bar[data-b="${b}"]`)):zoomTo(document.querySelector(`.dis[data-d="${$('fd').value}"]`));labels()});
  // interactions
  const tip=$('tip'),mb=$('mapbox');
- gs.addEventListener('click',e=>{const p=e.target.closest('.sec');if(p)select(p.dataset.k,false)});
- gs.addEventListener('pointermove',e=>{const p=e.target.closest('.sec');if(!p){tip.style.display='none';return}const s=SEC[p.dataset.k],w=win(s.v);const[dd,ss]=p.dataset.k.split('-');const r=mb.getBoundingClientRect();tip.innerHTML=`<b>Sección ${ss}</b> · Distrito ${dd}<br>${esc(BN[s.b])}<br>Gana ${P[w][0]} ${f1(s.v[2+w])}%<br><span style="opacity:.8">${esc(secLine(p.dataset.k,3))}</span>`;tip.style.display='block';let x=e.clientX-r.left+12,y=e.clientY-r.top+12;if(x>r.width-230)x-=250;if(y>r.height-80)y-=90;tip.style.left=x+'px';tip.style.top=y+'px'});
+ gs.addEventListener('click',e=>{const p=e.target.closest('.sec');if(p){tip.style.display='none';select(p.dataset.k,false);toCard()}});
+ gs.addEventListener('pointermove',e=>{const p=e.target.closest('.sec');if(!p||e.pointerType!=='mouse'){tip.style.display='none';return}const s=SEC[p.dataset.k],w=win(s.v);const[dd,ss]=p.dataset.k.split('-');const r=mb.getBoundingClientRect();tip.innerHTML=`<b>Sección ${ss}</b> · Distrito ${dd}<br>${esc(BN[s.b])}<br>Gana ${P[w][0]} ${f1(s.v[2+w])}%<br><span style="opacity:.8">${esc(secLine(p.dataset.k,3))}</span>`;tip.style.display='block';let x=e.clientX-r.left+12,y=e.clientY-r.top+12;if(x>r.width-230)x-=250;if(y>r.height-80)y-=90;tip.style.left=x+'px';tip.style.top=y+'px'});
  gs.addEventListener('pointerleave',()=>tip.style.display='none');
  $('zin').onclick=()=>zoomBy(.6);$('zout').onclick=()=>zoomBy(1/.6);$('zall').onclick=()=>{$('fd').value=ONLY;$('fd').dispatchEvent(new Event('change'))};
  // search
  buildStreets();
- $('qgo').onclick=()=>{$('qs').blur();find()};$('sgo').onclick=()=>{$('ss').blur();findSec()};$('qs').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('qs').blur();find()}});$('ss').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('ss').blur();findSec()}});
+ $('qgo').onclick=()=>{$('qs').blur();find();toRes('qres')};$('sgo').onclick=()=>{$('ss').blur();findSec();toRes('sres')};$('qs').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('qs').blur();find();toRes('qres')}});$('ss').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('ss').blur();findSec();toRes('sres')}});
  barrios();trabajo();problemas();paint();
  $('fd').value=ONLY;$('fd').dispatchEvent(new Event('change'));
- document.querySelectorAll('#idx>details,#bdist2>details,#pdist>details').forEach(x=>x.open=true);
+ 
  const hk=location.hash.match(/^#s(\d+)-(\d+)$/);
  if(hk&&SEC[hk[1]+'-'+hk[2]])select(hk[1]+'-'+hk[2],true);else card.innerHTML=`<p class="code">Ficha de sección</p><div class="big">Elige una sección</div><p class="kick">Pulsa el mapa o busca una calle con su número. Cada ficha tiene el código oficial de la sección (distrito + número), su barrio, el resultado frente a 2023, el local de votación y las calles que la componen.</p>`;
  addEventListener('hashchange',()=>{const m=location.hash.match(/^#s(\d+)-(\d+)$/);if(m&&SEC[m[1]+'-'+m[2]]&&sel!==m[1]+'-'+m[2])select(m[1]+'-'+m[2],true)});
@@ -246,7 +248,9 @@ function findSec(){const out=$('sres');const q=$('ss').value.trim();const only=t
 const TYQ=[[/^(calle|carrer|c\s*\/|c)\b/,'C/'],[/^(avenida|avinguda|avda|av)\b/,'Av.'],[/^(plaza|placa|pl)\b/,'Pl.'],[/^(paseo|passeig|pg)\b/,'Pg.'],[/^(pasaje|passatge|ptge)\b/,'Ptge.'],[/^(rambla|rbla)\b/,'Rbla.'],[/^(carretera|ctra)\b/,'Ctra.']];
 function base(x){return x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[.,]/g,' ').replace(/\s+/g,' ').trim()}
 function qtype(x){const b=base(x);for(const [r,t] of TYQ)if(r.test(b))return t;return null}
-function norm(x){return base(x).replace(/^c\s*\/\s*/,'').replace(/^(calle|carrer|avenida|avinguda|avda|av|plaza|placa|pl|paseo|passeig|pg|pasaje|passatge|ptge|rambla|rbla|ronda|travessera|trav|carretera|ctra|cami|camino|bda|barriada|placeta|torrent|jardins|via)\s+/,'').replace(/^(de les |de la |dels |del |de |d'|d |l'|l |la |les |el |els )/,'').trim()}
+const ES=[[/\bconsejo de ciento\b/g,'consell de cent'],[/\bcortes catalanas\b/g,'corts catalanes'],[/\bmayor de gracia\b/g,'gran de gracia'],[/\bmayor de sarria\b/g,'major de sarria'],[/\btravesera de las corts\b/g,'travessera de les corts'],[/\bvalle de hebron\b/g,'vall d\'hebron'],[/\bconde de urgel\b/g,'comte d\'urgell'],[/\bconde borrell\b/g,'comte borrell'],[/\benrique granados\b/g,'enric granados'],[/\bausias march\b/g,'ausias marc'],[/\bdos de mayo\b/g,'dos de maig'],[/\bcruz cubierta\b/g,'creu coberta'],[/\bciudad de granada\b/g,'ciutat de granada'],[/\bpuerta del angel\b/g,'portal de l\'angel'],[/\bportal del angel\b/g,'portal de l\'angel'],[/\bpuerta de la paz\b/g,'portal de la pau'],[/\bnueva de la rambla\b/g,'nou de la rambla'],[/\bpedro iv\b/g,'pere iv'],[/\blauria\b/g,'roger de lluria'],[/\bcalle\b/g,'carrer'],[/\bavenida\b/g,'avinguda'],[/\bavda\b/g,'avinguda'],[/\bpaseo\b/g,'passeig'],[/\bpasaje\b/g,'passatge'],[/\bplazoleta\b/g,'placeta'],[/\bplaza\b/g,'placa'],[/\btravesera\b/g,'travessera'],[/\bbajada\b/g,'baixada'],[/\bcamino\b/g,'cami'],[/\bdiputacion\b/g,'diputacio'],[/\baragon\b/g,'arago'],[/\brosellon\b/g,'rossello'],[/\bcorcega\b/g,'corsega'],[/\bcerdena\b/g,'sardenya'],[/\bprovenza\b/g,'provenca'],[/\bcataluna\b/g,'catalunya'],[/\bgerona\b/g,'girona'],[/\blerida\b/g,'lleida'],[/\bnapoles\b/g,'napols'],[/\burgel\b/g,'urgell'],[/\bentenza\b/g,'entenca'],[/\buniversidad\b/g,'universitat'],[/\blulio\b/g,'llull'],[/\bpujadas\b/g,'pujades'],[/\bguipuzcoa\b/g,'guipuscoa'],[/\bparalelo\b/g,'parallel'],[/\bcarmen\b/g,'carme'],[/\bfernando\b/g,'ferran'],[/\bgalileo\b/g,'galileu'],[/\bespana\b/g,'espanya'],[/\bjuan\b/g,'joan'],[/\bjose\b/g,'josep'],[/\bpedro\b/g,'pere'],[/\bpablo\b/g,'pau'],[/\bantonio\b/g,'antoni'],[/\bjaime\b/g,'jaume'],[/\bjorge\b/g,'jordi'],[/\bfrancisco\b/g,'francesc'],[/\bmiguel\b/g,'miquel'],[/\bandres\b/g,'andreu'],[/\bmartin\b/g,'marti'],[/\bgervasio\b/g,'gervasi'],[/\bcristobal\b/g,'cristofol'],[/\bramblas\b/g,'rambla'],[/\bde los\b/g,'dels'],[/\bde las\b/g,'de les'],[/\blos\b/g,'els'],[/\blas\b/g,'les'],[/\bsan\b/g,'sant'],[/\by\b/g,'i']];
+function es2ca(x){x=' '+x+' ';for(const[r,t]of ES)x=x.replace(r,t);return x.trim()}
+function norm(x){return es2ca(base(x)).replace(/^c\s*\/\s*/,'').replace(/^(calle|carrer|avenida|avinguda|avda|av|plaza|placa|pl|paseo|passeig|pg|pasaje|passatge|ptge|rambla|rbla|ronda|travessera|trav|carretera|ctra|cami|camino|bda|barriada|placeta|torrent|jardins|via)\s+/,'').replace(/^(de les |de la |dels |del |de |d'|d |l'|l |la |les |el |els )/,'').trim()}
 function buildStreets(){
  ST={};KEYS.forEach(k=>SEC[k].s.forEach(([i,rs])=>rs.forEach(([p,a,b])=>(ST[i]=ST[i]||[]).push([p,a,b,k]))));
  STN=DATA.st.map((n,i)=>[norm(n),i]).filter(x=>ST[x[1]]);
@@ -273,7 +277,7 @@ function find(){
  if(hit.length){const ks=[...new Set(hit.map(r=>r[4]))];out.innerHTML=ks.map(k=>answer(k,DATA.st[hit.find(r=>r[4]==k)[0]],num)).join('');select(ks[0],true,false,false);return}
  const same=rs.filter(r=>r[1]==par);const pool=same.length?same:rs;
  const dist=r=>num<r[2]?r[2]-num:num-r[3];pool.sort((x,y)=>dist(x)-dist(y));
- const k=pool[0][4];out.innerHTML=`<div class="ans" style="border-left-color:#c77d00">El número <b>${num}</b> de <b>${esc(DATA.st[pool[0][0]])}</b> no está en Ciutat Vella o no figura en el callejero electoral. El tramo más cercano es <b>${par==1?'impares':'pares'} ${pool[0][2]}-${pool[0][3]}</b>:</div>`+answer(k,DATA.st[pool[0][0]],null);select(k,true,false,false);
+ const k=pool[0][4];out.innerHTML=`<div class="ans" style="border-left-color:#c77d00">No hay electores censados en el número <b>${num}</b> de <b>${esc(DATA.st[pool[0][0]])}</b> (puede ser un local o no existir). El tramo más cercano, <b>${par==1?'impares':'pares'} ${pool[0][2]}-${pool[0][3]}</b>, está en:</div>`+answer(k,DATA.st[pool[0][0]],null);select(k,true,false,false);
 }
 function answer(k,street,num){const s=SEC[k],[d,n]=k.split('-'),w=win(s.v),code=String(d).padStart(2,'0')+String(n).padStart(3,'0');const l=s.l.map(i=>DATA.loc[i]);
  return `<div class="ans" style="border-left-color:${P[w][1]}">${street?`<div>${esc(street)}${num!=null?' '+num:''} está en la</div>`:''}<div class="big">Sección ${n} · Distrito ${d}</div><div><b>${esc(BN[s.b])}</b>, ${esc(DN[d])} · código ${code}</div><div class="kick" style="margin-top:4px">Se vota en ${l.map(x=>esc(x[0])+' ('+esc(x[1])+')').join(' y ')}. Ganó ${P[w][0]} con ${f1(s.v[2+w])} %.</div><button type="button" class="pick" data-go="${k}">Ver ficha y mapa</button></div>`}
@@ -308,10 +312,14 @@ function paint(){
  else if(mode=='part')L.innerHTML=`<span>55%<span class="ramp" style="background:linear-gradient(90deg,${ramp('#1d1d1b',0)},${ramp('#1d1d1b',1)})"></span>90%</span>`;
  else{const i=+mode.slice(1);L.innerHTML=delta?`<span>−8 pts<span class="ramp" style="background:linear-gradient(90deg,${div(-1)},${div(0)},${div(1)})"></span>+8 pts respecto a 2023 (${P[i][0]})</span>`:`<span>0%<span class="ramp" style="background:linear-gradient(90deg,${ramp(P[i][1],0)},${ramp(P[i][1],1)})"></span>${i==1?55:i==0?50:30}% o más (${P[i][0]})</span>`}
 }
+function toCard(){const c=$('card');if(!c)return;const r=c.getBoundingClientRect();if(r.top>innerHeight*.75||r.top<0)setTimeout(()=>c.scrollIntoView({behavior:'smooth',block:'start'}),60)}
+function toRes(id){setTimeout(()=>{const o=$(id);const r=o.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)$('buscador').scrollIntoView({behavior:'smooth',block:'start'})},250)}
 function setVB(v){VB=v;$('map').setAttribute('viewBox',v.map(Math.round).join(' '))}
 function zoomTo(el,pad=.08){if(!el)return;const b=el.getBBox();const w=b.width*(1+2*pad),h=b.height*(1+2*pad);setVB([b.x-b.width*pad,b.y-b.height*pad,w,h])}
 function zoomBy(f){const[x,y,w,h]=VB;const nw=Math.min(7520,Math.max(300,w*f)),nh=nw*h/w;setVB([x+(w-nw)/2,y+(h-nh)/2,nw,nh]);labels()}
+function streets(){const g=$('gstr');if(!g)return;if(!sel||!SEC[sel].w){g.innerHTML='';return}const fs=Math.max(7,VB[2]/48);let h='',t='';for(const[i,d,x,y,a]of SEC[sel].w){h+=`<path class="stl" d="${d}"/>`;t+=`<text class="stt" x="${x}" y="${y}" font-size="${fs.toFixed(1)}" transform="rotate(${a} ${x} ${y})">${esc(DATA.st[i].replace(/^C\/ /,''))}</text>`}g.innerHTML=h+t}
 function labels(){
+ streets();
  const g=$('glab');const w=VB[2];if(w>3200){g.innerHTML='';return}
  const fs=Math.max(18,w/55);let h='';
  for(const k of KEYS){const c=SEC[k].c;if(c[0]<VB[0]||c[0]>VB[0]+VB[2]||c[1]<VB[1]||c[1]>VB[1]+VB[3])continue;h+=`<text class="lab" x="${c[0]}" y="${c[1]}" font-size="${fs.toFixed(0)}">${k.split('-')[1]}</text>`}
@@ -320,7 +328,7 @@ function labels(){
 function select(k,zoom,silent,scroll){
  sel=k;document.querySelectorAll('.sec.sel').forEach(p=>p.classList.remove('sel'));
  const p=document.querySelector(`.sec[data-k="${k}"]`);if(p){p.classList.add('sel');p.parentNode.appendChild(p)}
- const s=SEC[k];
+ const s=SEC[k];streets();
  if(zoom){$('fd').value=BD(s.b);$('fd').dispatchEvent(new Event('change'));$('fb').value=s.b;zoomTo(document.querySelector(`.bar[data-b="${s.b}"]`),.15);labels()}
  renderCard(k);
  if(!silent){try{history.replaceState(null,'','#s'+k)}catch(e){}}
@@ -338,9 +346,9 @@ function renderCard(k){
  <div class="big">Sección ${n}</div><p style="margin:0 0 4px;font-weight:600">${esc(BN[s.b])}</p>
  <p class="kick">Gana <b style="color:${P[w][1]}">${P[w][0]}</b> con ${f1(v[2+w])}%, ${f1(lead)} puntos por delante de ${P[order[1]][0]}.</p>
  ${wcat(s)<3?`<p class="kick" style="border-left:4px solid ${WC[wcat(s)]};padding-left:8px"><b>Dónde trabajar:</b> ${WN[wcat(s)]}${p?' ('+sgp((v[3]-p[1])/10)+' pts el PP respecto a 2023)':''}</p>`:''}
- <h3 style="margin-top:12px">Calles y números de esta sección (${s.s.length})</h3><ul class="streets" style="margin-bottom:10px">${s.s.map(([i,r])=>`<li><b>${esc(DATA.st[i])}</b> <small>${esc(fmtR(r))}</small></li>`).join('')}</ul>
+ <h3 style="margin-top:12px">Calles y números de esta sección (${s.s.length})</h3>${s.w&&s.w.length?'<p class="kick" style="margin:0 0 6px">En el mapa, marcadas en <b style="color:#e8590c">naranja</b>.</p>':''}<ul class="streets" style="margin-bottom:10px">${s.s.map(([i,r])=>`<li><b>${esc(DATA.st[i])}</b> <small>${esc(fmtR(r))}</small></li>`).join('')}</ul>
  <div class="facts"><div><b>${fi(v[0])}</b>electores</div><div><b>${f1(v[1])}%</b>participación</div><div><b>${s.m.length}</b>mesa${s.m.length>1?'s':''} (${s.m.map(esc).join(', ')})</div></div>
- ${(()=>{const i=+$('lp').value,c=cat(s,i),e=est(s,i);const top=order[0]==i?order[1]:order[0];const g=(v[2+i]-v[2+top])/10;return `<div class="loc" style="border-left:4px solid ${CATC(i)[c]}"><b>Lectura para mayo · ${P[i][0]}</b><br>${CATN[c]} · unos ${fi(e)} votos el 29-N · ${g>0?'aventaja en '+fp(g)+' pts a '+P[top][0]:g==0?'empata con '+P[top][0]:'a '+fp(-g)+' pts de '+P[top][0]}${p?' · '+sgp((v[2+i]-p[i])/10)+' pts vs 2023':''}<br><span class="code">Cambia el partido en «Lectura para mayo», sobre el mapa.</span></div>`})()}
+ ${(()=>{const i=+$('lp').value,c=cat(s,i),e=est(s,i);const top=order[0]==i?order[1]:order[0];const g=(v[2+i]-v[2+top])/10;return `<div class="loc" style="border-left:4px solid ${CATC(i)[c]}"><b>Lectura para mayo · ${P[i][0]}</b><br>${CATN[c]} · unos ${fi(e)} votos el 29-N · ${g>0?'aventaja en '+fp(g)+' pts a '+P[top][0]:g==0?'empata con '+P[top][0]:'a '+fp(-g)+' pts de '+P[top][0]}${p?' · '+sgp((v[2+i]-p[i])/10)+' pts vs 2023':''}</div>`})()}
  <h3>Resultado (barra) y 2023 (línea gris)</h3><div class="res">${bars}</div>
  <h3>Dónde se vota</h3>${locs.map(l=>`<div class="loc"><b>${esc(l[0])}</b><br>${esc(l[1])} · ${esc(l[2])}</div>`).join('')}
  <p style="margin-top:12px"><button type="button" class="share" id="cp">Copiar enlace a esta sección</button> <span class="kick" id="cpm"></span></p>`;
