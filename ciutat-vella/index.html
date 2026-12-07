@@ -319,24 +319,27 @@ function toCard(){const c=$('card');if(!c)return;const r=c.getBoundingClientRect
 function toRes(id){setTimeout(()=>{const o=$(id);const r=o.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)$('buscador').scrollIntoView({behavior:'smooth',block:'start'})},250)}
 function emptyCard(){$('card').innerHTML=`<p class="code">Ficha de sección</p><div class="big">Elige una sección</div><p class="kick">Pulsa el mapa o busca una calle con su número. Cada ficha tiene el código oficial de la sección (distrito + número), su barrio, el resultado frente a 2023, el local de votación y las calles que la componen.</p>`}
 function unselect(){sel=null;if($('gocard'))$('gocard').style.display='none';document.querySelectorAll('.sec.sel').forEach(p=>p.classList.remove('sel'));streets();emptyCard();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
-function zoomSec(k){const el=document.querySelector(`.sec[data-k="${k}"]`);if(!el)return;const b=el.getBBox(),r=$('mapbox').getBoundingClientRect();const w=Math.min(7520,Math.max(260,Math.max(b.width,b.height*r.width/r.height)*1.8)),h=w*r.height/r.width;setVB([b.x+b.width/2-w/2,b.y+b.height/2-h/2,w,h]);labels()}
+function zoomSec(k){const el=document.querySelector(`.sec[data-k="${k}"]`);if(!el)return;const b=el.getBBox(),r=$('map').getBoundingClientRect();const w=Math.min(7520,Math.max(260,Math.max(b.width,b.height*r.width/r.height)*1.8)),h=w*r.height/r.width;setVB([b.x+b.width/2-w/2,b.y+b.height/2-h/2,w,h]);labels()}
 function toMap(){const m=$('mapbox');const r=m.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)setTimeout(()=>m.scrollIntoView({behavior:'smooth',block:'start'}),60)}
 let MAPDRAG=false;
+function keepIn(){const[x,y,w,h]=VB;const ok=KEYS.some(k=>{const c=SEC[k].c;return c[0]>x+w*.15&&c[0]<x+w*.85&&c[1]>y+h*.15&&c[1]<y+h*.85});if(ok)return;const c=(sel&&secCenter(sel))||(EXT&&[(EXT[0]+EXT[2])/2,(EXT[1]+EXT[3])/2]);if(c)setVB([c[0]-w/2,c[1]-h/2,w,h])}
 function panInit(){const box=$('mapbox'),svg=$('map');const P=new Map();let st=null;
  const base=()=>{st={vb:VB.slice(),p:new Map(P)}};
  const sc=v=>{const r=svg.getBoundingClientRect();return Math.max(v[2]/r.width,v[3]/r.height)};
  svg.addEventListener('pointerdown',e=>{if(e.button>0)return;P.set(e.pointerId,[e.clientX,e.clientY]);base();if(P.size==1)MAPDRAG=false});
  addEventListener('pointermove',e=>{if(!P.has(e.pointerId)||!st)return;P.set(e.pointerId,[e.clientX,e.clientY]);const v=st.vb,k=sc(v);
-  if(P.size==1){const a=st.p.get(e.pointerId);if(!a)return;const dx=e.clientX-a[0],dy=e.clientY-a[1];if(!MAPDRAG&&Math.hypot(dx,dy)<8)return;MAPDRAG=true;box.classList.add('drag');setVB([v[0]-dx*k,v[1]-dy*k,v[2],v[3]])}
-  else if(P.size==2&&st.p.size==2){MAPDRAG=true;const a=[...P.values()],b=[...st.p.values()];const d1=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]),d0=Math.hypot(b[0][0]-b[1][0],b[0][1]-b[1][1]);if(d1<10)return;const nw=Math.min(7520,Math.max(160,v[2]*d0/d1)),nh=nw*v[3]/v[2];const mx=((a[0][0]+a[1][0])-(b[0][0]+b[1][0]))/2,my=((a[0][1]+a[1][1])-(b[0][1]+b[1][1]))/2;setVB([v[0]+(v[2]-nw)/2-mx*k,v[1]+(v[3]-nh)/2-my*k,nw,nh])}
+  if(P.size==1){const a=st.p.get(e.pointerId);if(!a)return;const dx=e.clientX-a[0],dy=e.clientY-a[1];if(!MAPDRAG&&Math.hypot(dx,dy)<8)return;MAPDRAG=true;box.classList.add('drag');setVB(clampVB([v[0]-dx*k,v[1]-dy*k,v[2],v[3]]))}
+  else if(P.size==2&&st.p.size==2){MAPDRAG=true;const a=[...P.values()],b=[...st.p.values()];const d1=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]),d0=Math.hypot(b[0][0]-b[1][0],b[0][1]-b[1][1]);if(d1<10)return;const nw=Math.min(7520,Math.max(160,v[2]*d0/d1)),nh=nw*v[3]/v[2];const mx=((a[0][0]+a[1][0])-(b[0][0]+b[1][0]))/2,my=((a[0][1]+a[1][1])-(b[0][1]+b[1][1]))/2;setVB(clampVB([v[0]+(v[2]-nw)/2-mx*k,v[1]+(v[3]-nh)/2-my*k,nw,nh]))}
  });
- const end=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);if(P.size)base();else{st=null;box.classList.remove('drag');labels();setTimeout(()=>MAPDRAG=false,0)}};
+ const end=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);if(P.size)base();else{st=null;box.classList.remove('drag');keepIn();labels();setTimeout(()=>MAPDRAG=false,0)}};
  addEventListener('pointerup',end);addEventListener('pointercancel',end);
  svg.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoomBy(e.deltaY>0?1.25:0.8)},{passive:false});
 }
 function setVB(v){VB=v;$('map').setAttribute('viewBox',v.map(Math.round).join(' '))}
-function zoomTo(el,pad=.08){if(!el)return;const b=el.getBBox();const w=b.width*(1+2*pad),h=b.height*(1+2*pad);setVB([b.x-b.width*pad,b.y-b.height*pad,w,h])}
-function zoomBy(f){const[x,y,w,h]=VB;const nw=Math.min(7520,Math.max(160,w*f)),nh=nw*h/w;setVB([x+(w-nw)/2,y+(h-nh)/2,nw,nh]);labels()}
+function zoomTo(el,pad=.08){if(!el)return;const b=el.getBBox(),r=$('map').getBoundingClientRect();let w=b.width*(1+2*pad),h=b.height*(1+2*pad);if(r.width&&r.height){const a=r.width/r.height;if(w/h<a)w=h*a;else h=w/a}setVB([b.x+b.width/2-w/2,b.y+b.height/2-h/2,w,h])}
+function secCenter(k){const el=document.querySelector(`.sec[data-k="${k}"]`);if(!el)return null;const b=el.getBBox();return [b.x+b.width/2,b.y+b.height/2]}
+let EXT=null;function clampVB(v){if(!EXT){const b=$('gsec').getBBox();EXT=[b.x,b.y,b.x+b.width,b.y+b.height]}let[x,y,w,h]=v;const cx=Math.min(EXT[2],Math.max(EXT[0],x+w/2)),cy=Math.min(EXT[3],Math.max(EXT[1],y+h/2));return [cx-w/2,cy-h/2,w,h]}
+function zoomBy(f){const[x,y,w,h]=VB;const nw=Math.min(7520,Math.max(160,w*f)),nh=nw*h/w;const c=(sel&&secCenter(sel))||[x+w/2,y+h/2];setVB(clampVB([c[0]-nw/2,c[1]-nh/2,nw,nh]));labels()}
 function streets(){const g=$('gstr');if(!g)return;if(!sel||!SEC[sel].w){g.innerHTML='';return}const fs=Math.max(7,VB[2]/48);let h='',t='';for(const[i,d,x,y,a]of SEC[sel].w){h+=`<path class="stl" d="${d}"/>`;t+=`<text class="stt" x="${x}" y="${y}" font-size="${fs.toFixed(1)}" transform="rotate(${a} ${x} ${y})">${esc(DATA.st[i].replace(/^C\/ /,''))}</text>`}g.innerHTML=h+t}
 function labels(){
  streets();
