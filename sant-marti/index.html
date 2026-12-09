@@ -59,7 +59,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,.chip:focus-visibl
 .ans{background:var(--bg);border-left:6px solid var(--ink);border-radius:6px;padding:12px 14px;margin-top:10px}
 .ans .big{font-size:24px}.ans button,.pick{font:inherit;font-size:14px;min-height:38px;padding:4px 12px;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);cursor:pointer;margin:6px 6px 0 0}
 .srow{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:start;width:100%;text-align:left;font:inherit;font-size:13.5px;background:none;border:0;border-bottom:1px solid var(--line);padding:7px 0;color:var(--ink);cursor:pointer}
-.srow:hover{background:var(--soft)}.srow .chip{pointer-events:none}.srow small{color:var(--mute)}
+.srow:hover{background:var(--soft)}.srow span.chip{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}.srow .chip{pointer-events:none}.srow small{color:var(--mute)}
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin:10px 0 18px}
 .bcard{border:1px solid var(--line);border-top:5px solid var(--ink);border-radius:6px;padding:12px 14px;background:var(--bg)}
 .bcard h4{margin:0 0 2px;font-size:17px;line-height:1.2}.bcard .row2{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:4px 0;border-bottom:1px solid var(--line)}
@@ -94,6 +94,7 @@ section+section{border-top:1px solid var(--line)}
 .big-ctl{flex-wrap:nowrap}.big-ctl input{flex:1 1 auto;font-size:18px;min-height:50px;border-width:2px;border-color:var(--mute)}
 .big-ctl .go{flex:0 0 auto;font-size:17px;font-weight:700;min-height:50px;padding:8px 20px;background:#1d5fa8;color:#fff;border-color:#1d5fa8;border-radius:10px}
 .guide{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:16px}.guide ol{margin:6px 0 0;padding-left:22px}.guide li{margin:3px 0}.guide a{color:inherit;font-weight:700}
+.sec.hl{stroke:#e8590c;stroke-width:3px;vector-effect:non-scaling-stroke}
 .stl{fill:none;stroke:#e8590c;stroke-width:6px;vector-effect:non-scaling-stroke;stroke-linecap:round;pointer-events:none}.stt{fill:#7a2e00;font-weight:700;text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none;font-family:inherit}
 </style></head><body>
 <header class="band">
@@ -103,7 +104,7 @@ section+section{border-top:1px solid var(--line)}
 </header>
 <section class="band" id="buscador" style="padding-top:8px"><div class="finder">
 <h2 style="margin:0 0 6px">Buscar una dirección</h2>
-<p class="kick" style="margin:0 0 10px">Escribe el nombre de la calle y el número, y pulsa «Buscar». Por ejemplo: <b>Llull 47</b>.</p>
+<p class="kick" style="margin:0 0 10px">Escribe el nombre de la calle, con o sin número, y pulsa «Buscar». Por ejemplo: <b>Llull 47</b>.</p>
 <div id="qf" role="search" class="ctl big-ctl" style="margin:0">
 <input id="qs" type="search" name="xq7" placeholder="Ejemplo: Llull 47" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-lpignore="true" data-form-type="other" aria-label="Buscar">
 <input id="qn" type="hidden">
@@ -274,7 +275,10 @@ function find(){
  if(un.length>1&&!STN.some(x=>x[0]==qn)){out.innerHTML=`<div class="ans">Hay varias calles con ese nombre. ¿Cuál es?<br>${un.slice(0,12).map(n=>`<button type="button" class="pick" data-st="${esc(n)}">${esc(n)}</button>`).join('')}</div>`;return}
  let ids=c.filter(x=>x[0]==qn).map(x=>x[1]);const qt=qtype(q);if(ids.length>1){const f=ids.filter(i=>qt?DATA.st[i].startsWith(qt):DATA.st[i].startsWith('C/'));if(f.length)ids=f}const sid=ids.length?ids:[c[0][1]];
  const rs=sid.flatMap(i=>ST[i].map(r=>[i,...r]));
- if(num==null){const ks=[...new Set(rs.map(r=>r[4]))];out.innerHTML=`<div class="ans"><b>${esc(DATA.st[sid[0]])}</b> pasa por ${ks.length} ${ks.length>1?'secciones':'sección'}. Escribe también el número (por ejemplo «${esc(q)} 10») para saber la sección exacta.<div style="margin-top:8px">${ks.map(k=>{const r=rs.filter(x=>x[4]==k);return `<button type="button" class="srow" data-k="${k}">${chip(k,true)}<span><b>${esc(BN[SEC[k].b])}</b><br><small>${esc(fmtR(r.map(x=>[x[1],x[2],x[3]])))}</small></span></button>`}).join('')}</div></div>`;return}
+ if(num==null){const ks=[...new Set(rs.map(r=>r[4]))];const mn=k=>Math.min(...rs.filter(x=>x[4]==k).map(x=>x[2]));ks.sort((a,b)=>mn(a)-mn(b));
+  if(ks.length==1){out.innerHTML=answer(ks[0],DATA.st[sid[0]],null);select(ks[0],true,false,false);return}
+  out.innerHTML=`<div class="ans"><b>${esc(DATA.st[sid[0]])}</b> pasa por <b>${ks.length} secciones</b>. Cada una tiene estos números de la calle; toca la tuya para verla:<div style="margin-top:8px">${ks.map(k=>{const r=rs.filter(x=>x[4]==k);return `<button type="button" class="srow" data-k="${k}">${chipS(k)}<span><b>Sección ${k.split('-')[1]}</b> · ${esc(BN[SEC[k].b])}${typeof ONLY==='undefined'?' ('+esc(DN[k.split('-')[0]])+')':''}<br><small>${esc(fmtR(r.map(x=>[x[1],x[2],x[3]])))}</small></span></button>`}).join('')}</div><p class="d" style="font-size:13px;margin:6px 0 0">En el mapa, estas secciones están remarcadas. Si escribes también el número (por ejemplo «${esc(q)} 10»), te digo la sección exacta.</p></div>`;
+  hlSecs(ks);return}
  const par=num%2?1:2;
  let hit=rs.filter(r=>num>=r[2]&&num<=r[3]&&(r[1]==par||(r[1]!=1&&r[1]!=2)));
  if(hit.length){const ks=[...new Set(hit.map(r=>r[4]))];out.innerHTML=ks.map(k=>answer(k,DATA.st[hit.find(r=>r[4]==k)[0]],num)).join('');select(ks[0],true,false,false);return}
@@ -285,6 +289,7 @@ function find(){
 function answer(k,street,num){const s=SEC[k],[d,n]=k.split('-'),w=win(s.v),code=String(d).padStart(2,'0')+String(n).padStart(3,'0');const l=s.l.map(i=>DATA.loc[i]);
  return `<div class="ans" style="border-left-color:${P[w][1]}">${street?`<div>${esc(street)}${num!=null?' '+num:''} está en la</div>`:''}<div class="big">Sección ${n} · Distrito ${d}</div><div><b>${esc(BN[s.b])}</b>, ${esc(DN[d])} · código ${code}</div><div class="kick" style="margin-top:4px">Se vota en ${l.map(x=>esc(x[0])+' ('+esc(x[1])+')').join(' y ')}. Ganó ${P[w][0]} con ${f1(s.v[2+w])} %.</div><button type="button" class="pick" data-go="${k}">Ver ficha y mapa</button></div>`}
 document.addEventListener('click',e=>{const p=e.target.closest('.pick[data-st]');if(p){$('qs').value=p.dataset.st+(LASTNUM?' '+LASTNUM:'');find()}const g=e.target.closest('[data-go]');if(g){if(g.dataset.ans){$('sres').innerHTML=answer(g.dataset.go,null,null);select(g.dataset.go,true,false,false)}else select(g.dataset.go,true,false,true)}const r=e.target.closest('.srow');if(r)select(r.dataset.k,true,false,true)});
+function chipS(k,full){return chip(k,full).replace(/^<button type="button"/,'<span').replace(/<\/button>$/,'</span>')}
 function chip(k,full){const s=SEC[k],w=win(s.v),[d,n]=k.split('-');return `<button type="button" class="chip" data-k="${k}" style="background:${P[w][1]}" title="Sección ${n}, distrito ${d} · ${esc(BN[s.b])} · gana ${P[w][0]}">${full?d+'-'+n:n}</button>`}
 document.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)select(c.dataset.k,true,false,true)});
 function color(s){
@@ -321,6 +326,8 @@ function emptyCard(){$('card').innerHTML=`<p class="code">Ficha de sección</p><
 function unselect(){sel=null;if($('gocard'))$('gocard').style.display='none';document.querySelectorAll('.sec.sel').forEach(p=>p.classList.remove('sel'));streets();emptyCard();if($('zall'))$('zall').click();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 function zoomSec(k){const el=document.querySelector(`.sec[data-k="${k}"]`);if(!el)return;const b=el.getBBox(),r=$('map').getBoundingClientRect();const w=Math.min(7520,Math.max(260,Math.max(b.width,b.height*r.width/r.height)*1.8)),h=w*r.height/r.width;setVB([b.x+b.width/2-w/2,b.y+b.height/2-h/2,w,h]);labels()}
 function toMap(){const m=$('mapbox');const r=m.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)setTimeout(()=>m.scrollIntoView({behavior:'smooth',block:'start'}),60)}
+function hlSecs(ks){document.querySelectorAll('.sec.hl').forEach(p=>p.classList.remove('hl'));if(sel)unselectQuiet();if(!ks||!ks.length)return;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;ks.forEach(k=>{const el=document.querySelector(`.sec[data-k="${k}"]`);if(!el)return;el.classList.add('hl');el.parentNode.appendChild(el);const b=el.getBBox();x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.width);y1=Math.max(y1,b.y+b.height)});const r=$('map').getBoundingClientRect();let w=(x1-x0)*1.25,h=(y1-y0)*1.25;const a=r.width/r.height;if(w/h<a)w=h*a;else h=w/a;w=Math.max(w,300);h=w/a;setVB([(x0+x1)/2-w/2,(y0+y1)/2-h/2,w,h]);labels()}
+function unselectQuiet(){sel=null;document.querySelectorAll('.sec.sel').forEach(p=>p.classList.remove('sel'));if($('gocard'))$('gocard').style.display='none';streets();emptyCard()}
 let MAPDRAG=false;
 function keepIn(){const[x,y,w,h]=VB;const ok=KEYS.some(k=>{const c=SEC[k].c;return c[0]>x+w*.15&&c[0]<x+w*.85&&c[1]>y+h*.15&&c[1]<y+h*.85});if(ok)return;const c=(sel&&secCenter(sel))||(EXT&&[(EXT[0]+EXT[2])/2,(EXT[1]+EXT[3])/2]);if(c)setVB([c[0]-w/2,c[1]-h/2,w,h])}
 function panInit(){const box=$('mapbox'),svg=$('map');const P=new Map();let st=null;
@@ -351,7 +358,7 @@ function labels(){
 function select(k,zoom,silent,scroll){
  sel=k;document.querySelectorAll('.sec.sel').forEach(p=>p.classList.remove('sel'));
  const p=document.querySelector(`.sec[data-k="${k}"]`);if(p){p.classList.add('sel');p.parentNode.appendChild(p)}
- const s=SEC[k];streets();{const g=$('gocard');if(g){g.style.display='';g.textContent='Ver la ficha de la sección '+k.split('-')[1]+' ↓'}}
+ document.querySelectorAll('.sec.hl').forEach(p=>p.classList.remove('hl'));const s=SEC[k];streets();{const g=$('gocard');if(g){g.style.display='';g.textContent='Ver la ficha de la sección '+k.split('-')[1]+' ↓'}}
  if(zoom){$('fd').value=BD(s.b);$('fd').dispatchEvent(new Event('change'));$('fb').value=s.b;zoomSec(k)}
  renderCard(k);
  if(!silent){try{history.replaceState(null,'','#s'+k)}catch(e){}}
@@ -445,7 +452,7 @@ function trabajo(){
  const bs=Object.keys(bt).sort((a,b)=>sum(b)-sum(a)||a-b);
  const z=n=>n?'<b>'+n+'</b>':'<span class="d">0</span>';
  $('tbar').innerHTML='<thead><tr><th>Barrio</th><th>Nivel 1</th><th>Nivel 2</th><th>Nivel 3</th><th>Secciones del barrio</th></tr></thead><tbody>'+bs.map(b=>{const c=bc[b]||[0,0,0];return `<tr><td>${esc(BN[b])}</td><td class="num">${z(c[0])}</td><td class="num">${z(c[1])}</td><td class="num">${z(c[2])}</td><td class="num">${bt[b]}</td></tr>`}).join('')+'</tbody>';
- const row=k=>{const s=SEC[k],u=up(k);return `<button type="button" class="srow" data-k="${k}">${chip(k,true)}<span><b>${esc(BN[s.b])}</b> · PP ${f1(s.v[3])} %, ${pr(k)}.ª fuerza${u!=null?` · <span class="${u>=0?'up':'dn'}">${sgp(u)} pts</span> respecto a 2023`:''}<br><small>${esc(secLine(k))}</small></span></button>`};
+ const row=k=>{const s=SEC[k],u=up(k);return `<button type="button" class="srow" data-k="${k}">${chipS(k,true)}<span><b>${esc(BN[s.b])}</b> · PP ${f1(s.v[3])} %, ${pr(k)}.ª fuerza${u!=null?` · <span class="${u>=0?'up':'dn'}">${sgp(u)} pts</span> respecto a 2023`:''}<br><small>${esc(secLine(k))}</small></span></button>`};
  const grp=ks=>{const g={};ks.forEach(k=>{const c=SEC[k].l[0];(g[c]=g[c]||[]).push(k)});return Object.entries(g).sort((a,b)=>b[1].length-a[1].length).map(([c,kk])=>{const L=DATA.loc[c];return `<div style="margin:12px 0 4px;padding:6px 10px;background:var(--soft);border-radius:4px"><b>${esc(L[0])}</b> · ${esc(L[1])} <span class="d">· ${kk.length} ${kk.length>1?'secciones':'sección'}</span></div>${kk.map(row).join('')}`}).join('')};
  const D=[['Nivel 1 · Movilizar: donde gana el PP','de mayor a menor porcentaje del PP'],['Nivel 2 · Crecer: donde más sube el PP','de mayor a menor subida'],['Nivel 3 · Presencia: también sube 4 puntos o más','de mayor a menor subida']];
  let l='';
@@ -525,7 +532,7 @@ function index(){
  for(const d of Object.keys(DN)){
   const ks=KEYS.filter(k=>k.split('-')[0]==d);const bs=[...new Set(ks.map(k=>SEC[k].b))].sort((a,b)=>a-b);
   h+=`<details><summary>${d} · ${esc(DN[d])} <span class="kick" style="display:inline">· ${ks.length} secciones</span></summary>`;
-  for(const b of bs){const kb=ks.filter(k=>SEC[k].b==b);h+=`<details style="margin-left:12px"><summary style="font-size:15px">${esc(BN[b])} <span class="kick" style="display:inline">· ${kb.length} secciones</span></summary>${kb.map(k=>`<button type="button" class="srow" data-k="${k}">${chip(k,true)}<span>${esc(secLine(k))}</span></button>`).join('')}</details>`}
+  for(const b of bs){const kb=ks.filter(k=>SEC[k].b==b);h+=`<details style="margin-left:12px"><summary style="font-size:15px">${esc(BN[b])} <span class="kick" style="display:inline">· ${kb.length} secciones</span></summary>${kb.map(k=>`<button type="button" class="srow" data-k="${k}">${chipS(k,true)}<span>${esc(secLine(k))}</span></button>`).join('')}</details>`}
   h+='</details>';
  }
  $('idx').innerHTML=h;
